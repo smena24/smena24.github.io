@@ -1492,6 +1492,93 @@ main.grid>.side .notes,main.grid>.side .logl{max-height:420px;overflow:auto}
 @media(max-width:1100px){main.grid>.side{grid-template-columns:repeat(2,minmax(0,1fr))}main.grid>.side>.panel:first-child{grid-column:1/-1}}
 @media(max-width:700px){main.grid>.side{grid-template-columns:minmax(0,1fr)}}
 
+
+/* ===== сборка 25: роли и права доступа ===== */
+.perm-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:14px;border:1px solid color-mix(in srgb,#ffd84a 60%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#ffd84a 22%,var(--card)),var(--card));color:var(--txt);font:inherit;font-weight:900;font-size:13px;cursor:pointer;box-shadow:0 6px 18px -8px #ffd84a}
+.perm-btn:hover{transform:translateY(-1px)}
+body:not(.is-sup) #navPerm{display:none!important}
+.pm-modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;background:rgba(3,6,20,.62)}
+.pm-modal[hidden]{display:none}
+.pm-box{width:min(1180px,100%);max-height:calc(100vh - 32px);display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:22px;background:var(--sticky,#0d1530);border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.pm-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.pm-top h2{margin:0;font-size:19px}
+.pm-x{border:0;background:var(--card2);color:var(--txt);width:36px;height:36px;border-radius:12px;font-size:16px;cursor:pointer}
+.pm-sub{font-size:12.5px;color:var(--mut);font-weight:600;line-height:1.45}
+.pm-q{width:100%;box-sizing:border-box}
+.pm-list{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.pm-head,.pm-row{display:grid;grid-template-columns:230px repeat(6,minmax(0,1fr)) 236px;gap:8px;align-items:center}
+.pm-head{position:sticky;top:0;z-index:1;background:var(--sticky,#0d1530);font-size:10.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.03em;padding:4px 10px}
+.pm-head span{text-align:center;line-height:1.25}
+.pm-row{padding:10px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.pm-row[data-pu="_default"]{border-style:dashed;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.pm-row.locked{border-color:color-mix(in srgb,#ffd84a 55%,var(--line))}
+.pm-tg{display:contents}
+.pm-who{display:flex;align-items:center;gap:10px;min-width:0}.pm-who b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pm-who small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.pm-who>div{min-width:0}.pm-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-size:17px;flex:none}
+.pm-sw{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;user-select:none}
+.pm-sw input{position:absolute;opacity:0;pointer-events:none}
+.pm-sw .kn{position:relative;width:42px;height:24px;border-radius:99px;background:var(--line);transition:background .2s}
+.pm-sw .kn:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.pm-sw.on .kn{background:linear-gradient(135deg,#2fd18b,var(--acc))}.pm-sw.on .kn:after{transform:translateX(18px)}
+.pm-sw input:focus-visible+.kn{outline:2px solid var(--acc);outline-offset:2px}
+.pm-row.locked .pm-sw{cursor:not-allowed;opacity:.8}
+.pm-sw em{display:none;font-style:normal;font-size:11px;font-weight:800;color:var(--mut);text-align:center}
+.pm-act{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}.pm-act .btn{font-size:12px;padding:6px 9px}
+.pm-crown{font-size:12px;font-weight:900;color:#ffd84a}
+@media(max-width:900px){
+ .pm-head{display:none}
+ .pm-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}
+ .pm-who{grid-column:1/-1}.pm-act{grid-column:1/-1;justify-content:flex-start}
+ .pm-sw{flex-direction:row;justify-content:flex-start;gap:8px;padding:6px 8px;border-radius:12px;background:var(--card)}
+ .pm-sw em{display:block;text-align:left;line-height:1.2}.pm-sw em i{font-style:normal;display:block;color:var(--txt);font-size:11.5px}
+ .pm-sw .kn{flex:none}}
+@media(max-width:520px){.pm-modal{padding:0;place-items:stretch}.pm-box{border-radius:0;max-height:100vh;padding:14px}.pm-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pm-box,.sum-pop{background:linear-gradient(var(--card),var(--card)),#0d1530!important}
+body.theme-day:not(.ny-on) .pm-box,body.theme-day:not(.ny-on) .sum-pop{background:linear-gradient(var(--card),var(--card)),#fff!important}
+.pm-head{background:linear-gradient(var(--card),var(--card)),#0d1530}
+body.theme-day:not(.ny-on) .pm-head{background:linear-gradient(var(--card),var(--card)),#fff}
+/* режим «только просмотр» по правам */
+body.np-sched #sched .toolbar,body.np-sched #sched .mt-bar,body.np-sched #sched .rm,body.np-sched #sched .addrow [data-act=add],body.np-sched #sched .addrow [data-act=autofill],body.np-sched #sched .mt-x,body.np-sched #sched [data-act=mtdel]{display:none!important}
+body.np-sched:not(.guest) #sched .cell{pointer-events:none;cursor:default}
+body.np-sched:not(.guest) #sched .blk{cursor:default}body.np-sched:not(.guest) #sched .blk .x,body.np-sched:not(.guest) #sched .blk .rz{display:none!important}
+body.np-sched #sched:before{content:"👀 Только просмотр — редактировать график может тот, кому главный администратор выдал право";display:block;margin:0 0 10px;padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:800;color:var(--mut);background:var(--card2);border:1px dashed var(--line)}
+#sched .sum [data-sum]{cursor:pointer;transition:transform .15s,box-shadow .15s}
+#sched .sum .none[data-sum]{display:inline-block;min-width:26px;text-align:center;border-radius:8px}
+body:not(.np-table) #sched .sum [data-sum]:hover{transform:translateY(-1px);box-shadow:0 0 0 2px var(--acc)}
+body.np-table #sched .sum [data-sum]{cursor:default;pointer-events:none}
+.sum-pop{position:fixed;z-index:160;width:min(300px,calc(100vw - 16px));padding:12px;border-radius:16px;background:var(--sticky,#0d1530);border:1px solid var(--line);box-shadow:0 18px 44px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:10px;font-size:13px}
+.sum-pop .r{display:flex;gap:8px;flex-wrap:wrap}.sum-pop label{display:flex;flex-direction:column;gap:4px;flex:1;font-size:11px;font-weight:800;color:var(--mut)}
+body.np-notes #noteForm,body.np-notes .note .ic,body.np-notes .note [data-n=pin],body.np-notes .note [data-n=del]{display:none!important}
+body.np-yt #ytForm,body.np-yt #ytClear{display:none!important}
+body.np-log section:has(#logList){display:none!important}
+body.np-settings #rsEditBtn,body.np-settings [data-rs-add],body.np-settings #t3Form,body.np-settings .t3-del{display:none!important}
+body.np-settings #rsView td[data-rc]{pointer-events:none}
+body.np-settings #t3Mode{pointer-events:none;opacity:.6}
+body.np-settings .t3n{pointer-events:none;border-color:transparent;background:transparent}
+
+
+/* сборка 26: 7-е право — главный администратор; своё поле в графике для всех */
+.pm-head,.pm-row{grid-template-columns:220px 92px repeat(6,minmax(0,1fr)) 228px!important}
+.pm-sup .kn{background:color-mix(in srgb,#ffd84a 25%,var(--line))}.pm-sup.on .kn{background:linear-gradient(135deg,#ffd84a,#ff8a3d)}
+.pm-row.cosup{border-color:color-mix(in srgb,#ffd84a 55%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,#ffd84a 10%,transparent),transparent 40%),var(--card2)}
+.pm-sw.dim{opacity:.55;cursor:not-allowed}
+.pm-na{text-align:center;color:var(--mut);font-weight:800}
+@media(max-width:900px){.pm-head,.pm-row{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pm-sup{grid-column:1/-1}.pm-na{display:none}}
+@media(max-width:520px){.pm-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+body.np-sched #sched .toolbar{display:flex!important}
+body.np-sched .row.person:not(.mine) .cell{pointer-events:none;cursor:default}
+body.np-sched .row.person:not(.mine) .blk{cursor:default}
+body.np-sched .row.person:not(.mine) .blk .x,body.np-sched .row.person:not(.mine) .blk .rz{display:none!important}
+body.np-sched:not(.guest) #sched .row.person.mine .cell{pointer-events:auto;cursor:pointer}
+body.np-sched:not(.guest) #sched .row.person.mine .blk{cursor:grab}
+body.np-sched #sched:before{content:"✏️ Ты можешь менять только свою строку в графике — остальное только просмотр"!important}
+
+
+/* сборка 27: Админ-панель видна главному админу всегда; переходы между панелями */
+.pm-links{display:flex;flex-wrap:wrap;gap:8px}
+.adm-head .adm-perm{order:3;margin-left:auto}
+body:not(.is-sup) .adm-perm{display:none!important}
+
 /* ===== сборка 11: производительность ===== */
 .ny-land .l-far,.ny-land .l-f2,.ny-land .l-mid,.ny-land .l-vill,.ny-land .l-f1{transform:none!important;transition:none!important}
 .ny-land{will-change:transform;contain:strict;pointer-events:none}
@@ -1606,6 +1693,7 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
  <header class="top">
   <div class="brandcol"><div class="brand">
    <button class="menu-btn" id="menuBtn" type="button" aria-label="Меню разделов" aria-expanded="false" aria-controls="nav"><span class="hb"><i></i><i></i><i></i></span><span class="mb-l" id="menuLbl">Меню</span></button>
+   <button class="perm-btn" id="permBtn" type="button" hidden title="Управление правами доступа — только для главного администратора">👑 <span>Админ-панель</span></button>
    <div class="logo"><div class="chip" style="--c:#ff3d8b"><div class="l"></div><div class="l e"></div><div class="l e"></div><div class="l"></div><b>24/7</b></div></div>
    <div><h1>SHIFT HUB</h1><div class="sub" id="sub">iGaming Support</div></div>
   </div>
@@ -1621,7 +1709,7 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
   </div>
  </header>
 
- <nav class="nav" id="nav"><button data-view="home">🏠 Главная</button><button data-view="work">🧰 Работа</button><button data-view="fun">🎉 Отдых</button><button data-view="profile">📸 Профиль</button><button data-view="team" id="navTeam" hidden>👥 Команда</button><button class="nav-slack" id="slWinBtn" title="Открыть Slack окном сбоку">💬 Slack</button></nav>
+ <nav class="nav" id="nav"><button data-view="home">🏠 Главная</button><button data-view="work">🧰 Работа</button><button data-view="fun">🎉 Отдых</button><button data-view="profile">📸 Профиль</button><button data-view="team" id="navTeam" hidden>👥 Команда</button><button type="button" id="navPerm" data-open-perms>👑 Управление правами</button><button class="nav-slack" id="slWinBtn" title="Открыть Slack окном сбоку">💬 Slack</button></nav>
  <div class="guest-note">👀 Ты гость: отмечай перерывы и обед в своей строке графика и пользуйся функциями. Чужое менять нельзя.<span id="guestRow"></span></div>
  <div class="online" id="online" hidden></div>
  <div id="bdayBanner" hidden></div>
@@ -1791,7 +1879,7 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
    </div>
   </div>
   <div class="adm-zone" id="adminZone" hidden>
-   <div class="adm-head"><span class="adm-ic">🛡️</span><div><b>Админ-панель</b><small>Сотрудники, роли и настройки смены · видят только админы</small></div></div>
+   <div class="adm-head"><span class="adm-ic">🛡️</span><button type="button" class="btn sm adm-perm" data-open-perms>👑 Права доступа</button><div><b>Админ-панель</b><small>Сотрудники, роли и настройки смены · видят только админы</small></div></div>
   <div class="grid2">
    <div class="col">
     <section class="panel">
@@ -1952,6 +2040,16 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
  <button class="btn" id="logoutBtn" style="width:100%">🚪 Выйти</button>
 </div>
 <div id="avModal" hidden></div>
+<div class="pm-modal" id="permModal" hidden role="dialog" aria-modal="true" aria-label="Управление правами доступа">
+ <div class="pm-box">
+  <div class="pm-top"><h2>👑 Админ-панель · права доступа</h2><button type="button" class="pm-x" aria-label="Закрыть">✕</button></div>
+  <div class="pm-links"><button type="button" class="btn sm pri" id="pmToTeam">👥 Сотрудники, роли и настройки смены →</button></div>
+  <div class="pm-sub">Включай и выключай права в один клик — у сотрудника всё меняется само за несколько секунд. Изменения пишутся в «Журнал действий». Главный администратор всегда имеет все права.</div>
+  <input class="in pm-q" id="permQ" placeholder="🔎 Найти сотрудника по имени или почте" autocomplete="off">
+  <div class="pm-list" id="permList"></div>
+ </div>
+</div>
+
 <div id="pModal" hidden></div>
 <div id="welcome" hidden></div>
 <div id="ytBackdrop" hidden></div>
@@ -2000,7 +2098,7 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
  <button class="btn sm" data-bt="5" data-l="Перерыв" data-e="☕">5 мин</button><button class="btn sm" data-bt="10" data-l="Перерыв" data-e="☕">10 мин</button><button class="btn sm" data-bt="15" data-l="Перерыв" data-e="☕">15 мин</button>
  <button class="btn sm" data-bt="30" data-l="Перерыв" data-e="☕">30 мин</button><button class="btn sm" data-bt="60" data-l="Обед" data-e="🍽️">60 мин</button><button class="btn sm" data-bt="x">✕</button>
 </div>
-<footer>Shift Hub · дневная смена 08:00–20:00, ночная 20:00–08:00 (время команды: GMT+3) · <span class="ver" title="Если после загрузки на GitHub версия старая — нажми Ctrl+F5">🏷 версия 2026.11.29 · сборка 24 · New Year</span></footer>
+<footer>Shift Hub · дневная смена 08:00–20:00, ночная 20:00–08:00 (время команды: GMT+3) · <span class="ver" title="Если после загрузки на GitHub версия старая — нажми Ctrl+F5">🏷 версия 2026.11.29 · сборка 27 · New Year</span></footer>
 
 <script>
 (function(){
@@ -2008,7 +2106,9 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
 var DB_URL='https://smena-e22d4-default-rtdb.europe-west1.firebasedatabase.app/';
 var API_KEY='AIzaSyCxMz_4nt27p4SxR85zMR8_UgZFIcd-3Z8';
 var TEAM_EMAIL='admin@gmail.com';
-var ADMIN_EMAIL='admin@gmail.com'; // админ: может добавлять и удалять людей
+/* 👑 ГЛАВНЫЙ АДМИНИСТРАТОР (super_admin): впиши сюда почту своего основного аккаунта.
+   Ту же почту замени в firebase-rules.json (везде, где 'admin@gmail.com'). Эту роль никто не может забрать. */
+var ADMIN_EMAIL='admin@gmail.com';
 var ME={uid:'',email:'',name:'',admin:false,sup:false,role:''},TEAM={};
 var ROLES={admin:['👑','Админ'],member:['👤','Сотрудник'],guest:['👀','Гость']};
 // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
@@ -2016,7 +2116,7 @@ var ROLES={admin:['👑','Админ'],member:['👤','Сотрудник'],gues
 DB_URL=DB_URL.trim().replace(/\/+$/,'');
 var ONLINE=/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(DB_URL);
 var LS='shifthub-v1';
-var SHIFTHUB_VERSION='2026.11.29 · сборка 24 · New Year';try{console.info('Shift Hub',SHIFTHUB_VERSION)}catch(e){}
+var SHIFTHUB_VERSION='2026.11.29 · сборка 27 · New Year';try{console.info('Shift Hub',SHIFTHUB_VERSION)}catch(e){}
 var SLOTS=24;
 var SHIFTS={day:{name:'Дневная',icon:'☀️',start:8*60},night:{name:'Ночная',icon:'🌙',start:20*60}};
 var TYPES={
@@ -2062,7 +2162,7 @@ function curShift(n){return (n.mins>=480&&n.mins<1200)?'day':'night'}
 function frac(k,n){return ((n.mins+n.s/60-SHIFTS[k].start+1440)%1440)/30}
 function shiftData(k){
  var r=(raw&&raw[k])||{},pp=r.people||{},sd=shiftDate(k),okD=function(x){return x&&(x.d?x.d===sd:(!r.date||r.date===sd))},it0=r.items||{},it={};Object.keys(it0).forEach(function(key){if(okD(it0[key]))it[key]=it0[key]});
- var people=Object.keys(pp).filter(function(id){return pp[id]&&pp[id].name}).map(function(id){return {id:id,name:String(pp[id].name),o:pp[id].o||0}}).sort(function(a,b){return a.o-b.o});
+ var people=Object.keys(pp).filter(function(id){return pp[id]&&pp[id].name}).map(function(id){return {id:id,name:String(pp[id].name),o:pp[id].o||0,uid:pp[id].uid||''}}).sort(function(a,b){return a.o-b.o});
  var items=Object.keys(it).map(function(key){return it[key]}).filter(function(x){return x&&TYPES[x.t]&&typeof x.s==='number'&&typeof x.l==='number'});
  var mt0=r.meets||{},mt={};Object.keys(mt0).forEach(function(id){if(okD(mt0[id]))mt[id]=mt0[id]});
  var meets=Object.keys(mt).map(function(id){var x=mt[id];return x&&typeof x.m==='number'&&typeof x.l==='number'?{id:id,m:x.m,l:x.l,title:String(x.title||'Meet'),by:x.by||'',who:(x.who&&typeof x.who==='object'&&Object.keys(x.who).length)?x.who:null}:null}).filter(Boolean)
@@ -2102,10 +2202,12 @@ function setAt(path,val){
  if(val===null)delete o[parts[parts.length-1]];else o[parts[parts.length-1]]=val;
 }
 function patch(upd){
+ if(!maintBusy&&!permCheck(upd))return;
  if(ME.role==='guest'){
   if(maintBusy)return;
   var bad=Object.keys(upd).filter(function(k){var m=k.match(/^(day|night)\/items\/(.+)_(lunch|brk|out|rb)$/);
-   if(m)return m[2]!==myPid(m[1]);
+   if(m)return m[2]!==myPid(m[1])&&!(PERM_CTX==='table'?can('table'):can('sched'));
+   var pk=permOfKey(k);if(pk&&can(pk))return false;
    return !/^((day|night)\/date|(day|night)\/meets\/[^\/]+|req\/[^\/]+(\/(ok|no))?|log\/[^\/]+|slots\/[^\/]+\/[^\/]+|dsrec\/[^\/]+\/[^\/]+|bj\/[^\/]+\/[^\/]+|wheel|aistat\/(up|down))$/.test(k)});
   if(bad.length){toast('👀 Режим гостя','Ты можешь менять только свою строку в графике. Остальное — только смотреть.');return}
  }
@@ -2248,7 +2350,7 @@ function renderSched(){
  for(i=0;i<SLOTS;i++){var tl=fmt(S.start,i),full=/:00$/.test(tl);h+='<div class="hcell'+(full?' full':' half')+'" style="grid-column:'+(i+2)+'">'+(cnt[i]>1?'<span class="cnt">'+cnt[i]+'👥</span>':'')+tl+'</div>'}
  h+='</div>';
  d.people.forEach(function(p,pi){
-  var mineRow=!!ME.name&&p.name.toLowerCase()===ME.name.toLowerCase();
+  var mineRow=(!!ME.uid&&p.uid===ME.uid)||(!!ME.name&&p.name.toLowerCase()===ME.name.toLowerCase());
   h+='<div class="row person'+(mineRow?' mine':'')+'"><div class="pname">'+(function(){var d=avData(p.name,p.name),has=d.p||d.e;return '<div class="ava'+(d.e?' emo':'')+(d.p?' ph':'')+'" style="'+(has?d.s:'background:'+AVA[pi%AVA.length])+'">'+(has?d.t:esc(p.name.charAt(0).toUpperCase()))+planBadge(p.name)+'</div>'})()+'<i hidden></i><span>'+esc(p.name)+'</span><button class="rm'+(ui.sureDel===p.id?' sure':'')+'" data-act="rmp" data-k="'+esc(p.id)+'">'+(ui.sureDel===p.id?'удалить?':'✕')+'</button></div>';
   for(var s=0;s<SLOTS;s++)h+='<button class="cell'+(cnt[s]>1?' busy':'')+'" style="grid-column:'+(s+2)+'" data-act="cell" data-p="'+esc(p.id)+'" data-s="'+s+'" aria-label="'+esc(p.name)+' '+fmt(S.start,s)+'"></button>';
   d.items.forEach(function(it){
@@ -2274,7 +2376,7 @@ function renderSched(){
  h+='</tr>';
  ORDER.forEach(function(t){var T=TYPES[t];h+='<tr><td class="tp">'+T.emoji+' '+T.name+'</td>';
   d.people.forEach(function(p){var its=d.items.filter(function(it){return it.p===p.id&&it.t===t});
-   h+='<td>'+(its.length?its.map(function(it){return '<span class="pill" style="background:'+T.c+'">'+fmt(S.start,it.s)+'–'+fmt(S.start,it.s+it.l)+'</span>'}).join(' '):'<span class="none">—</span>')+'</td>'});
+   h+='<td>'+(its.length?its.map(function(it){return '<span class="pill" data-sum="1" data-p="'+esc(p.id)+'" data-t="'+t+'" style="background:'+T.c+'">'+fmt(S.start,it.s)+'–'+fmt(S.start,it.s+it.l)+'</span>'}).join(' '):'<span class="none" data-sum="1" data-p="'+esc(p.id)+'" data-t="'+t+'">—</span>')+'</td>'});
   h+='</tr>'});
  if(d.meets.length){h+='<tr><td class="tp">🎥 Митинг</td>';
   d.people.forEach(function(p){var mm=d.meets.filter(function(x){return meetFor(x,p.id)});h+='<td>'+(mm.length?mm.map(function(x){return '<span class="pill meet" title="'+esc(x.title)+'">'+fmtM(x.m)+'–'+fmtM(x.m+x.l)+'</span>'}).join(' '):'<span class="none">—</span>')+'</td>'});h+='</tr>'}
@@ -2287,7 +2389,7 @@ function renderSched(){
  if(ui.adding){var inp=$('newname');if(inp){inp.focus();inp.onkeydown=function(e){if(e.key==='Enter')addPerson();if(e.key==='Escape'){ui.adding=false;renderSched()}}}}
 }
 var seenBlk={},nowBlk={};
-function myPid(k){var id=null,me=(ME.name||'').toLowerCase();if(!me)return null;shiftData(k).people.forEach(function(p){if(p.name.toLowerCase()===me)id=p.id});return id}
+function myPid(k){var id=null,me=(ME.name||'').toLowerCase();shiftData(k).people.forEach(function(p){if((ME.uid&&p.uid===ME.uid)||(me&&p.name.toLowerCase()===me))id=p.id});return id}
 function sk(){return ui.shift||curShift(now())}
 function grp(t){return (t==='lunch'||t==='brk')?'break':t}
 function conflicts(k,pid,t,s,l){return shiftData(k).items.filter(function(it){return it.p!==pid&&grp(it.t)===grp(t)&&it.s<s+l&&s<it.s+it.l})}
@@ -2386,7 +2488,7 @@ function place(pid,s){
 /* перетаскивание и растягивание блоков */
 var drag=null;
 $('sched').addEventListener('pointerdown',function(e){
- var blk=e.target.closest('.blk');if(!blk||e.target.closest('.x')||ui.tool==='erase'||e.button>0||(ME.role==='guest'&&blk.getAttribute('data-p')!==myPid(sk())))return;
+ var blk=e.target.closest('.blk');if(!blk||e.target.closest('.x')||ui.tool==='erase'||e.button>0||(!can('sched')&&blk.getAttribute('data-p')!==myPid(sk())))return;
  var p=blk.getAttribute('data-p'),t=blk.getAttribute('data-t'),it=null;
  shiftData(sk()).items.forEach(function(x){if(x.p===p&&x.t===t)it=x});if(!it)return;
  var cell=blk.parentNode.querySelector('.cell');if(!cell)return;
@@ -2422,6 +2524,7 @@ $('tabs').addEventListener('click',function(e){var b=e.target.closest('[data-shi
 $('sched').addEventListener('click',function(e){
  var t=e.target.closest('[data-act]');if(!t||!raw)return;
  var a=t.getAttribute('data-act'),k=t.getAttribute('data-k');
+ if(!can('sched')&&/^(cell|del|blk|rmp|add|addsave|prev|mtadd|autofill|mtdel)$/.test(a)&&!(/^(cell|del|blk)$/.test(a)&&t.getAttribute('data-p')&&t.getAttribute('data-p')===myPid(sk()))){if(ME.role==='guest'&&/^(cell|del|blk)$/.test(a))return;permDeny('sched');return}
  if(a!=='rmp')ui.sureDel=null;
  if(a==='tool'){ui.tool=k;if(k!=='erase')ui.dur=TYPES[k].len;renderSched()}
  else if(a==='dur'){ui.dur=+k;renderSched()}
@@ -2907,7 +3010,7 @@ function confetti(n){
 var VIEWS=['home','work','fun','profile','team'];
 function setView(v){
  setTimeout(function(){try{beat()}catch(e){}},50);
- var toAdm=false;if(v==='team'){v=ME.admin?'profile':'home';toAdm=ME.admin}
+ var toAdm=false;if(v==='team'){var adm=ME.admin||ME.sup;v=adm?'profile':'home';toAdm=adm}
  if(VIEWS.indexOf(v)<0)v='home';
  if(toAdm)setTimeout(function(){var z=$('adminZone');z&&z.scrollIntoView({behavior:'smooth',block:'start'})},120);
  document.body.setAttribute('data-view',v);
@@ -2955,7 +3058,7 @@ var TPL_SEED={
 };
 var maintBusy=false;
 function maintain(){
- if(!raw||maintBusy||ME.role==='guest'||(status!=='online'&&status!=='local'))return;
+ if(!raw||maintBusy||ME.role==='guest'||!can('sched')||(status!=='online'&&status!=='local'))return;
  var u={},any=false;
  ['day','night'].forEach(function(k){var r=raw[k];if(!r)return;var sd=shiftDate(k);
   if(!r.date){u[k+'/date']=sd;any=true}
@@ -2966,6 +3069,7 @@ function maintain(){
  ['slots','bj'].forEach(function(n){var o=raw[n];if(o&&typeof o==='object')Object.keys(o).forEach(function(key){if(key!==sk){u[n+'/'+key]=null;any=true}})});
  if(!raw.tplSeeded){u.tplSeeded=true;if(!raw.tpl)u.tpl=TPL_SEED;any=true}
  var lg=raw.log;if(lg&&typeof lg==='object'){var lk=Object.keys(lg).sort(function(a,b){return ((lg[a]||{}).ts||0)-((lg[b]||{}).ts||0)});lk.forEach(function(id,i){var x=lg[id];if(!x||i<lk.length-100||Date.now()-(x.ts||0)>7*864e5){u['log/'+id]=null;any=true}})}
+ ['day','night'].forEach(function(k){var pp=raw[k]&&raw[k].people;if(pp&&typeof pp==='object')Object.keys(pp).forEach(function(id){var x=pp[id];if(!x||!x.name||x.uid)return;var t=null;try{t=teamBy(x.name)}catch(e){}if(!t)return;var uu='';Object.keys(TEAM).forEach(function(q){if(TEAM[q]===t)uu=q});if(uu){u[k+'/people/'+id+'/uid']=uu;any=true}})});
  var pr=raw.presence;if(pr&&typeof pr==='object')Object.keys(pr).forEach(function(id){var x=pr[id];if(!x||typeof x.ts!=='number'||Date.now()-x.ts>36*3600000){u['presence/'+id]=null;any=true}});
  if(any){maintBusy=true;try{patch(u)}finally{maintBusy=false}}
 }
@@ -3305,7 +3409,7 @@ function unlock(){setTimeout(function(){try{beat()}catch(e){}},300);document.bod
 function jwt(t){try{var p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';return JSON.parse(decodeURIComponent(escape(atob(p))))}catch(e){return {}}}
 function gotTokens(id,ref,exp){
  tok=id;refTok=ref;lsSet('shifthub-auth',ref);
- var j=jwt(id);ME.uid=j.user_id||j.sub||'';ME.email=String(j.email||'').toLowerCase();ME.sup=ME.email===ADMIN_EMAIL.toLowerCase();if(ME.sup)ME.admin=true;
+ var j=jwt(id);ME.uid=j.user_id||j.sub||'';ME.email=String(j.email||'').toLowerCase();ME.sup=ME.email===ADMIN_EMAIL.toLowerCase();ME.supMain=ME.sup;if(ME.sup)ME.admin=true;
  clearTimeout(refTimer);refTimer=setTimeout(function(){refreshToken(true)},Math.max(60,(+exp||3600)-300)*1000);
 }
 var refreshing=false;
@@ -3356,6 +3460,7 @@ function afterAuth(){
   .catch(function(){setStatus('offline');setTimeout(afterAuth,8000)});
 }
 function applyMe(){
+ if(ME.sup)ME.admin=true;try{$('adminZone').hidden=!(ME.admin||ME.sup)}catch(e){}
  var nm=ME.name||(ME.admin?'Админ':'');
  $('userName').textContent=nm||'…';$('umName').textContent=nm||'—';$('umEmail').textContent=ME.email+(ME.admin?' · 👑 админ':'');
  var ad=avData(ME.uid,nm||'?');$('umAva').setAttribute('style',ad.s);$('umAva').className='oa'+(ad.e?' emo':'');$('umAva').innerHTML=ad.t;
@@ -3365,7 +3470,7 @@ function applyMe(){
  $('userName').textContent=(ME.role==='guest'?'👀 ':'')+(nm||'…');
  document.body.classList.toggle('guest',ME.role==='guest');
  if($('guestRow'))$('guestRow').textContent='';
- $('navTeam').hidden=true;$('adminZone').hidden=!ME.admin;
+ $('navTeam').hidden=true;$('adminZone').hidden=!(ME.admin||ME.sup);
  if(ME.name){$('nAuthor').value=ME.name;$('nAuthor').readOnly=true;$('nAuthor').classList.add('ronly');$('nAuthor').title='Заметка будет от твоего имени';
   var f=$('ns_me').closest('.field');if(f)f.hidden=true;if(!$('bdName').value)$('bdName').value=ME.name}
  else{$('nAuthor').readOnly=false;$('nAuthor').classList.remove('ronly');var f2=$('ns_me').closest('.field');if(f2)f2.hidden=false}
@@ -4813,6 +4918,113 @@ var NYM=(function(){
  setTimeout(renderOpt,500);
  return {play:play,stop:stop,toggle:toggle,jingle:jingle,get playing(){return playing}};
 })();
+
+
+/* =====================================================================
+   👑 ПРАВА ДОСТУПА
+   Главный администратор (super_admin) = аккаунт с почтой ADMIN_EMAIL (задаётся выше, строка «var ADMIN_EMAIL=…»).
+   Ту же почту нужно указать в firebase-rules.json (ищи 'admin@gmail.com').
+   Права хранятся в Firebase: perms/<uid> = {sched,table,yt,notes,log,settings}; шаблон по умолчанию: perms/_default.
+   ===================================================================== */
+var PERM_KEYS=[
+ ['sched','📋','График — редактирование','Ставить, двигать, растягивать и удалять блоки; люди в смене; митинги'],
+ ['table','🧾','Таблица под графиком','Менять время и удалять записи прямо в таблице'],
+ ['yt','🎬','YouTube — управление','Ставить и убирать общее видео/плейлист'],
+ ['notes','📌','Заметки — редактирование','Добавлять, закреплять и удалять заметки'],
+ ['log','📜','Журнал действий — просмотр','Видеть карточку «Журнал действий»'],
+ ['settings','⚙️','Настройки сайта','Расписание смен по месяцам, Топ-3: статистика и способ расчёта']];
+var PERM_VIEW={sched:false,table:false,yt:false,notes:false,log:true,settings:false};
+var PERM_ALL={sched:true,table:true,yt:true,notes:true,log:true,settings:true};
+var PERMS=null,PERM_CTX='',permSig='',permReady=false;
+function isSupUid(uid){var t=TEAM[uid]||{};return String(t.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase()}
+function isCoSup(uid){return !!(PERMS&&PERMS[uid]&&PERMS[uid].sup)}
+function permDef(){return Object.assign({},PERM_VIEW,(PERMS&&PERMS._default)||{})}
+function permsOf(uid){if(isSupUid(uid)||isCoSup(uid))return Object.assign({},PERM_ALL,{sup:true});var t=TEAM[uid]||{},base=t.role==='admin'?PERM_ALL:permDef();return Object.assign({},base,(PERMS&&PERMS[uid])||{})}
+function can(p){if(ME.sup)return true;if(!ME.uid)return ME.role!=='guest'&&!!PERM_ALL[p];if(!PERMS&&ME.admin)return true;var t=TEAM[ME.uid];if(!t)return !!permDef()[p];return !!permsOf(ME.uid)[p]}
+function permOfKey(k){
+ if(/^(day|night)\/(items|people|meets|prev)(\/|$)/.test(k))return 'sched';
+ if(/^notes(\/|$)/.test(k))return 'notes';
+ if(/^video(\/|$)/.test(k))return 'yt';
+ if(/^(roster|rosters|top|topmode)(\/|$)/.test(k))return 'settings';
+ return ''}
+function permName(p){var x=PERM_KEYS.filter(function(k){return k[0]===p})[0];return x?x[2]:p}
+var permToastT=0;
+function permDeny(p){var t=Date.now();if(t-permToastT<2500)return;permToastT=t;toast('🔒 Нет прав: '+permName(p),'Попроси главного администратора выдать доступ')}
+/* проверка перед записью: вернёт false, если в изменении есть то, на что нет прав */
+function permCheck(upd){if(ME.sup)return true;var bad='';Object.keys(upd).some(function(k){var p=permOfKey(k);if(!p)return false;
+  var om=k.match(/^(day|night)\/items\/(.+)_(lunch|brk|out|rb)$/);if(p==='sched'&&PERM_CTX!=='table'&&om&&om[2]===myPid(om[1]))return false; /* своё поле в графике — можно всем */
+  var need=p;if(p==='sched'&&PERM_CTX==='table')need=can('table')?'':'table';else if(PERM_CTX==='maint')need='';if(need&&!can(need)){bad=need;return true}return false});
+ if(bad){permDeny(bad);return false}return true}
+function applyPerms(){var bc=document.body.classList,sig='';
+ if(ME.uid){var ns=!!ME.supMain||isCoSup(ME.uid);if(ns!==!!ME.sup){ME.sup=ns;ME.admin=ns||ME.role==='admin';try{applyMe()}catch(e){}try{renderProfile()}catch(e){}}}PERM_KEYS.forEach(function(k){var ok=can(k[0]);bc.toggle('np-'+k[0],!ok);sig+=ok?'1':'0'});
+ bc.toggle('is-sup',!!ME.sup);var pb=$('permBtn');if(pb)pb.hidden=!ME.sup;
+ if(sig!==permSig){var first=!permSig||!permReady;permSig=sig;if(!first){try{renderSched()}catch(e){}try{renderNotes()}catch(e){}try{renderLog()}catch(e){}try{renderTop3(true)}catch(e){}try{renderRoster()}catch(e){}
+   if(!ME.sup)toast('🔑 Права доступа обновлены','Главный администратор изменил твои права')}}}
+function loadPerms(){if(!ME.uid)return;fbReq('perms').then(function(v){var s0=JSON.stringify(PERMS);PERMS=v&&typeof v==='object'?v:{};try{lsSet('shifthub-perms',JSON.stringify(PERMS))}catch(e){}if(!permReady){permReady=true;permSig='';applyPerms();permSig=permSig}if(JSON.stringify(PERMS)!==s0){applyPerms();if(!$('permModal').hidden)renderPermPanel()}}).catch(function(){})}
+(function(){try{var c=JSON.parse(lsGet('shifthub-perms','null'));if(c&&typeof c==='object')PERMS=c}catch(e){}
+ var t0=setInterval(function(){if(ME.uid){clearInterval(t0);loadPerms();applyPerms()}},700);
+ setInterval(function(){if(!document.hidden)loadPerms()},15000);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)loadPerms()});
+ setInterval(applyPerms,2000);applyPerms()})();
+
+/* ---------- панель главного администратора ---------- */
+function permRow(uid,P,locked,label,sub,av){
+ var h='<div class="pm-row'+(locked?' locked':'')+(P.sup?' cosup':'')+'" data-pu="'+esc(uid)+'"><div class="pm-who">'+av+'<div><b>'+label+'</b><small>'+sub+'</small></div></div><div class="pm-tg">';
+ var supOn=!!P.sup;h+=uid==='_default'?'<span class="pm-na" title="Права главного администратора выдаются только лично">—</span>':'<label class="pm-sw pm-sup'+(supOn?' on':'')+'" title="👑 Главный администратор — может абсолютно всё: все разделы, все настройки, управление правами и фото других"><input type="checkbox" data-pk="sup"'+(supOn?' checked':'')+(locked?' disabled':'')+'><span class="kn"></span><em>👑 <i>Главный админ</i></em></label>';
+ PERM_KEYS.forEach(function(k){var on=!!P[k[0]];var dis=locked||supOn;h+='<label class="pm-sw'+(on?' on':'')+(supOn&&!locked?' dim':'')+'" title="'+esc(k[2]+' — '+k[3])+'"><input type="checkbox" data-pk="'+k[0]+'"'+(on?' checked':'')+(dis?' disabled':'')+'><span class="kn"></span><em>'+k[1]+' <i>'+k[2].split(' —')[0]+'</i></em></label>'});
+ h+='</div><div class="pm-act">'+(locked?'<span class="pm-crown">👑 Все права навсегда</span>':'<button type="button" class="btn sm" data-pa="all">✅ Выдать всё</button><button type="button" class="btn sm" data-pa="view">👀 Только просмотр</button>'+(uid!=='_default'&&PERMS&&PERMS[uid]?'<button type="button" class="btn sm ghost" data-pa="reset" title="Убрать личные права — будет действовать шаблон">↺ Шаблон</button>':''))+'</div></div>';
+ return h}
+function renderPermPanel(){if(!ME.sup)return;var box=$('permList');if(!box)return;var q=($('permQ').value||'').toLowerCase().trim();
+ var h='<div class="pm-head"><span></span><span title="Может абсолютно всё, включая эту панель">👑 Главный админ</span>'+PERM_KEYS.map(function(k){return '<span title="'+esc(k[3])+'">'+k[1]+' '+esc(k[2].split(' —')[0])+'</span>'}).join('')+'</div>';
+ h+=permRow('_default',permDef(),false,'🧩 Шаблон по умолчанию','для новых и обычных сотрудников и гостей без личных прав','<span class="pm-ic">⚙️</span>');
+ var L=Object.keys(TEAM).map(function(u){var t=TEAM[u]||{};return {u:u,n:t.name||t.email||u,r:t.role||'member',e:t.email||''}}).filter(function(x){return !q||x.n.toLowerCase().indexOf(q)>=0||x.e.toLowerCase().indexOf(q)>=0});
+ L.sort(function(a,b){return (isSupUid(b.u)-isSupUid(a.u))||a.n.localeCompare(b.n,'ru')});
+ L.forEach(function(x){var sup=isSupUid(x.u),own=PERMS&&PERMS[x.u],rl=sup?'👑 Главный админ (основной)':isCoSup(x.u)?'👑 Главный админ':x.r==='admin'?'🛡 Админ':x.r==='guest'?'👀 Гость':'👤 Сотрудник';
+  h+=permRow(x.u,permsOf(x.u),sup,esc(x.n),rl+(sup?'':own?' · личные права':x.r==='admin'?' · все права (по роли)':' · по шаблону'),avEl(x.u,x.n,34))});
+ if(!L.length)h+='<div class="muted" style="padding:16px;text-align:center">Никого не нашлось</div>';
+ box.innerHTML=h}
+function permSave(uid,P,what){if(!ME.sup)return;PERMS=PERMS||{};var prev=uid==='_default'?permDef():permsOf(uid);
+ var v=P===null?null:{sched:!!P.sched,table:!!P.table,yt:!!P.yt,notes:!!P.notes,log:!!P.log,settings:!!P.settings};if(v&&uid!=='_default'&&P.sup)v=Object.assign({},PERM_ALL,{sup:true});
+ if(v===null)delete PERMS[uid];else PERMS[uid]=v;
+ var nm=uid==='_default'?'шаблона по умолчанию':((TEAM[uid]||{}).name||'сотрудника'),now2=uid==='_default'?permDef():permsOf(uid),diff=[];
+ if(!!prev.sup!==!!now2.sup)diff.push(now2.sup?'+👑 Главный администратор':'−👑 Главный администратор');PERM_KEYS.forEach(function(k){if(!!prev[k[0]]!==!!now2[k[0]])diff.push((now2[k[0]]?'+':'−')+k[2].split(' —')[0])});
+ renderPermPanel();applyPerms();
+ fbReq('perms/'+uid,v===null?'DELETE':'PUT',v===null?undefined:v).then(function(){
+   var txt='👑 Главный админ изменил права для '+nm+(what?' — '+what:'')+(diff.length?': '+diff.join(', '):'');var u={};u['log/l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)]={by:meName()||'Главный админ',uid:ME.uid||'',txt:txt,ts:Date.now()};
+   patch(u);
+   toast('👑 Права сохранены',nm.charAt(0).toUpperCase()+nm.slice(1)+(diff.length?': '+diff.join(', '):''))})
+ .catch(function(){toast('⚠️ Не удалось сохранить права','Опубликуй новые правила Firebase (раздел perms) и попробуй ещё раз');loadPerms()})}
+document.addEventListener('click',function(e){if(e.target.closest('#pmToTeam')){$('permModal').hidden=true;goView('team')}});
+function openPermPanel(){if(!ME.sup)return;$('permModal').hidden=false;renderPermPanel();loadPerms();setTimeout(function(){try{$('permQ').focus()}catch(e){}},50)}
+(function(){var M=$('permModal');if(!M)return;
+ document.addEventListener('click',function(e){if(e.target.closest('#permBtn,[data-open-perms]')){e.preventDefault();openPermPanel()}});
+ M.addEventListener('click',function(e){if(e.target===M||e.target.closest('.pm-x')){M.hidden=true;return}
+  var b=e.target.closest('[data-pa]');if(!b)return;var uid=b.closest('[data-pu]').getAttribute('data-pu'),a=b.getAttribute('data-pa');
+  if(a==='all')permSave(uid,PERM_ALL,'выдано всё');else if(a==='view')permSave(uid,PERM_VIEW,'только просмотр');else if(a==='reset')permSave(uid,null,'вернул(а) к шаблону')});
+ M.addEventListener('change',function(e){var c=e.target.closest('[data-pk]');if(!c)return;var uid=c.closest('[data-pu]').getAttribute('data-pu');
+  var pk=c.getAttribute('data-pk'),P=uid==='_default'?permDef():permsOf(uid);
+  if(pk==='sup'){var nm=(TEAM[uid]||{}).name||'сотрудник';if(c.checked&&!confirm('Сделать «'+nm+'» главным администратором?\n\nОн сможет абсолютно всё: все разделы и настройки, управление правами всех сотрудников и их фото.')){c.checked=false;return}
+   if(!c.checked&&uid===ME.uid&&!ME.supMain&&!confirm('Снять права главного администратора с себя? Ты больше не сможешь открыть эту панель.')){c.checked=true;return}
+   P=c.checked?Object.assign({},PERM_ALL,{sup:true}):Object.assign({},permDef(),{sup:false});permSave(uid,P,c.checked?'назначен главным администратором':'сняты права главного администратора');return}
+  P[pk]=c.checked;permSave(uid,P,'')});
+ M.addEventListener('input',function(e){if(e.target.id==='permQ')renderPermPanel()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!M.hidden)M.hidden=true});
+})();
+
+/* ---------- таблица под графиком: правка прямо в таблице (право «table») ---------- */
+function sumPopClose(){var p=$('sumPop');if(p)p.remove()}
+document.addEventListener('click',function(e){var c=e.target.closest('#sched .sum [data-sum]');
+ if(!c){if(!e.target.closest('#sumPop'))sumPopClose();return}
+ if(!can('table')){permDeny('table');return}
+ var pid=c.getAttribute('data-p'),t=c.getAttribute('data-t'),k=sk(),d=shiftData(k),S=SHIFTS[k],it=null;d.items.forEach(function(x){if(x.p===pid&&x.t===t)it=x});
+ var T=TYPES[t],opts='';for(var s=0;s<SLOTS;s++)opts+='<option value="'+s+'"'+(it&&it.s===s?' selected':'')+'>'+fmt(S.start,s)+'</option>';
+ var cur=it?it.l:T.len,lens=[1,2,3,4].map(function(l){return '<option value="'+l+'"'+(cur===l?' selected':'')+'>'+(l*30)+' мин</option>'}).join('');
+ sumPopClose();var p=document.createElement('div');p.id='sumPop';p.className='sum-pop';
+ p.innerHTML='<b>'+T.emoji+' '+esc(T.name)+' · '+esc(pname(k,pid))+'</b><div class="r"><label>Начало<select class="in" id="spS">'+opts+'</select></label><label>Длительность<select class="in" id="spL">'+lens+'</select></label></div><div class="r"><button class="btn sm pri" type="button" id="spOk">💾 Сохранить</button>'+(it?'<button class="btn sm" type="button" id="spDel">🗑 Удалить</button>':'')+'<button class="btn sm ghost" type="button" id="spNo">Отмена</button></div>';
+ document.body.appendChild(p);var r=c.getBoundingClientRect(),w=p.offsetWidth,hh=p.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.bottom+8;if(y+hh>innerHeight-8)y=Math.max(8,r.top-hh-8);p.style.left=x+'px';p.style.top=y+'px';
+ p.addEventListener('click',function(ev){ev.stopPropagation();if(ev.target.id==='spNo')return sumPopClose();
+  if(ev.target.id==='spDel'){PERM_CTX='table';try{delItem(pid,t)}finally{PERM_CTX=''}sumPopClose();return}
+  if(ev.target.id==='spOk'){var s2=+$('spS').value,l2=Math.min(+$('spL').value,SLOTS-s2);PERM_CTX='table';try{setItem(pid,t,s2,l2,false)}finally{PERM_CTX=''}sumPopClose()}})});
 
 function renderAll(){renderTop();try{renderTop3()}catch(e){}renderTabs();if(!ui.adding&&!drag)renderSched();renderVideo();renderNotes();renderRoster();fillMe();renderExtras();renderPresence();renderLog();if(typeof renderSS==='function')renderSS();if(typeof renderDS==='function')renderDS();checkChanges();if(typeof AI!=='undefined'&&AI.open&&!AI.busy)aiRender()}
 applyTheme();
