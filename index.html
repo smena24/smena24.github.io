@@ -1453,6 +1453,45 @@ body.ny-on .t3-hd .t3-p1:before{top:5px;font-size:14px}
 .ava.ph{background-size:cover!important;background-position:center!important;color:transparent}
 .ava.emo{font-size:16px;font-family:inherit}
 
+
+/* ===== сборка 23: график целиком на экране, без горизонтальной прокрутки ===== */
+.tl-wrap{overflow-x:hidden!important;margin:0!important;padding:0 0 4px!important}
+.tl{min-width:0!important;width:100%}
+.row{grid-template-columns:var(--name) repeat(24,minmax(0,1fr))!important}
+.hcell{font-size:11px;padding-left:2px;overflow:visible}
+.hcell.half{font-size:0!important;color:transparent}
+.hcell.half .cnt{font-size:10px}
+.blk{container-type:inline-size;min-width:0;overflow:hidden}
+.blk .t,.blk .tm{overflow:hidden;text-overflow:ellipsis}
+@container (max-width:92px){.blk .t{font-size:11px}.blk .tm{font-size:9.5px}}
+@container (max-width:64px){.blk .tm{display:none}.blk .t{font-size:10.5px}}
+@container (max-width:58px){.blk .ts{display:none}.blk{justify-content:center;align-items:center;padding:0!important}.blk .t{font-size:15px!important;text-overflow:clip;text-align:center;width:auto!important}}
+@container (max-width:40px){.blk .t{font-size:12px!important;line-height:1}.blk{padding:0!important}}
+.blk.one{font-size:15px}
+@media(max-width:1180px){#sched .tl{--name:118px}}
+@media(max-width:760px){
+ #sched .tl{--name:46px!important}
+ #sched .pname{padding:0 2px!important;gap:0;justify-content:center;border-radius:10px 0 0 10px}
+ #sched .pname>span,#sched .pname .rm{display:none!important}
+ #sched .pname .ava{width:34px;height:34px;font-size:15px}
+ #sched .hcell{font-size:0!important}
+ #sched .hcell.full:nth-child(4n+2){font-size:9.5px!important;color:var(--mut);padding-left:1px}
+ #sched .pname .ava{display:grid!important;place-items:center}
+ #sched .tzlab{font-size:9px}
+ #sched .blk .x,#sched .blk .rz{display:none}
+ #sched .blk{padding:2px 0!important;align-items:center!important;justify-content:center}
+ #sched .blk .t{width:100%!important;text-align:center}
+}
+
+
+/* ===== сборка 24: график смены на всю ширину, виджеты под ним в один ряд ===== */
+main.grid{grid-template-columns:minmax(0,1fr)!important}
+main.grid>.side{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+main.grid>.side>.panel{min-width:0;margin:0}
+main.grid>.side .notes,main.grid>.side .logl{max-height:420px;overflow:auto}
+@media(max-width:1100px){main.grid>.side{grid-template-columns:repeat(2,minmax(0,1fr))}main.grid>.side>.panel:first-child{grid-column:1/-1}}
+@media(max-width:700px){main.grid>.side{grid-template-columns:minmax(0,1fr)}}
+
 /* ===== сборка 11: производительность ===== */
 .ny-land .l-far,.ny-land .l-f2,.ny-land .l-mid,.ny-land .l-vill,.ny-land .l-f1{transform:none!important;transition:none!important}
 .ny-land{will-change:transform;contain:strict;pointer-events:none}
@@ -1893,7 +1932,6 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
    <label class="opt"><span class="ot"><b>🌗 Начало и конец смены</b><small>Старт смены и за 15 минут до конца</small></span><span class="sw"><input type="checkbox" data-ns="shift"><span></span></span></label>
    <label class="opt"><span class="ot"><b>🎂 Дни рождения</b><small>Утром в день рождения коллеги</small></span><span class="sw"><input type="checkbox" data-ns="bday"><span></span></span></label>
    <label class="opt"><span class="ot"><b>🎡 Колесо и джекпоты</b><small>Кто-то крутит колесо или выбил джекпот</small></span><span class="sw"><input type="checkbox" data-ns="fun"><span></span></span></label>
-   <label class="opt"><span class="ot"><b>🎭 Приветствие при входе</b><small>Аватар с шуткой «Приятной смены»</small></span><span class="sw"><input type="checkbox" data-ns="welcome"><span></span></span></label>
    <label class="opt"><span class="ot"><b>🗣 Озвучка приветствия</b><small>Аватар говорит голосом</small></span><span class="sw"><input type="checkbox" data-ns="voice"><span></span></span></label>
    <label class="opt"><span class="ot"><b>👋 Кто зашёл на сайт</b><small>Всплывашка, когда коллега появился онлайн</small></span><span class="sw"><input type="checkbox" data-ns="online"><span></span></span></label>
    <label class="opt"><span class="ot"><b>🔊 Звук</b><small>Короткий сигнал</small></span><span class="sw"><input type="checkbox" data-ns="sound"><span></span></span></label>
@@ -1962,7 +2000,7 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
  <button class="btn sm" data-bt="5" data-l="Перерыв" data-e="☕">5 мин</button><button class="btn sm" data-bt="10" data-l="Перерыв" data-e="☕">10 мин</button><button class="btn sm" data-bt="15" data-l="Перерыв" data-e="☕">15 мин</button>
  <button class="btn sm" data-bt="30" data-l="Перерыв" data-e="☕">30 мин</button><button class="btn sm" data-bt="60" data-l="Обед" data-e="🍽️">60 мин</button><button class="btn sm" data-bt="x">✕</button>
 </div>
-<footer>Shift Hub · дневная смена 08:00–20:00, ночная 20:00–08:00 (время команды: GMT+3) · <span class="ver" title="Если после загрузки на GitHub версия старая — нажми Ctrl+F5">🏷 версия 2026.11.29 · сборка 21 · New Year</span></footer>
+<footer>Shift Hub · дневная смена 08:00–20:00, ночная 20:00–08:00 (время команды: GMT+3) · <span class="ver" title="Если после загрузки на GitHub версия старая — нажми Ctrl+F5">🏷 версия 2026.11.29 · сборка 24 · New Year</span></footer>
 
 <script>
 (function(){
@@ -1978,7 +2016,7 @@ var ROLES={admin:['👑','Админ'],member:['👤','Сотрудник'],gues
 DB_URL=DB_URL.trim().replace(/\/+$/,'');
 var ONLINE=/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(DB_URL);
 var LS='shifthub-v1';
-var SHIFTHUB_VERSION='2026.11.29 · сборка 21 · New Year';try{console.info('Shift Hub',SHIFTHUB_VERSION)}catch(e){}
+var SHIFTHUB_VERSION='2026.11.29 · сборка 24 · New Year';try{console.info('Shift Hub',SHIFTHUB_VERSION)}catch(e){}
 var SLOTS=24;
 var SHIFTS={day:{name:'Дневная',icon:'☀️',start:8*60},night:{name:'Ночная',icon:'🌙',start:20*60}};
 var TYPES={
@@ -2218,7 +2256,7 @@ function renderSched(){
    var bk=k+it.p+it.t+it.s+'_'+it.l,isNew=!seenBlk[bk];nowBlk[bk]=1;
    var clash=(it.t==='lunch'||it.t==='brk')&&d.meets.some(function(x){return meetFor(x,it.p)&&x.s<it.s+it.l&&it.s<x.e});
    h+='<div class="blk'+(it.l===1?' one':'')+(isNew?' new':'')+(clash?' clash':'')+'" style="grid-column:'+(it.s+2)+' / span '+it.l+';--c:'+T.c+'" data-act="blk" data-p="'+esc(it.p)+'" data-t="'+it.t+'" title="'+esc(T.name+' · '+r+(it.by?' · поставил(а) '+it.by:'')+(clash?' · ⚠️ пересекается с митингом':''))+'">';
-   h+=it.l===1?T.emoji:'<div class="t">'+T.emoji+' '+T.short+'</div><div class="tm">'+r+'</div>';
+   h+=it.l===1?T.emoji:'<div class="t">'+T.emoji+'<span class="ts"> '+T.short+'</span></div><div class="tm">'+r+'</div>';
    h+='<button class="x" data-act="del" data-p="'+esc(it.p)+'" data-t="'+it.t+'" aria-label="Убрать">✕</button><i class="rz" title="Потяни, чтобы изменить длительность"></i></div>';
   });
   d.meets.forEach(function(x){if(!meetFor(x,p.id))return;var a=Math.max(0,x.s),b=Math.min(SLOTS,x.e);if(b<=a)return;
@@ -2884,7 +2922,7 @@ var TITLES={home:'Главная',work:'Работа',fun:'Отдых',profile:'
 var routeSub='';
 function parseRoute(){
  var p=location.pathname,q=new URLSearchParams(location.search),r=q.get('p');
- if(r){p=r;q.delete('p');var rest=q.toString();history.replaceState(null,'',p+(rest?'?'+rest:'')+location.hash)} /* пришли через 404.html */
+ if(r){p=r;q.delete('p');var rest=q.toString();try{history.replaceState(null,'',p+(rest?'?'+rest:'')+location.hash)}catch(e){}} /* пришли через 404.html */
  var seg=p.replace(/^\/+|\/+$/g,'').toLowerCase().split('/');
  var v=seg[0]||'',h=location.hash.slice(1);
  if(!v&&VIEWS.indexOf(h)>=0)v=h;               /* старые ссылки вида /#promo */
@@ -2897,7 +2935,7 @@ function goView(v,push){
  setView(v);var cur=document.body.getAttribute('data-view');
  var key=(v==='team'&&cur==='profile')?'team':cur,url=ROUTES[key]||'/';
  var hs=/^#(day|night)$/.test(location.hash)?location.hash:'';
- if(location.pathname!==url||(location.hash&&!hs)){if(push===false)history.replaceState({v:key},'',url+location.search+hs);else history.pushState({v:key},'',url+hs)}
+ if(location.pathname!==url||(location.hash&&!hs)){try{if(push===false)history.replaceState({v:key},'',url+location.search+hs);else history.pushState({v:key},'',url+hs)}catch(e){/* предпросмотр файла (about:srcdoc) не даёт менять адрес — просто пропускаем */}}
  document.title='Shift Hub — '+(TITLES[key]||'смена');
 }
 $('nav').addEventListener('click',function(e){var b=e.target.closest('[data-view]');if(!b)return;routeSub='';goView(b.getAttribute('data-view'));try{scrollTo({top:0,behavior:'smooth'})}catch(x){}});
@@ -4096,6 +4134,7 @@ var JOKES=[
 var NIGHTJ=['Ночная смена: время, когда даже луна ждёт подтверждения вывода 🌙','Ночью тикеты как совы — появляются неожиданно и смотрят пристально 🦉','Пусть ночь будет тихой, а кофе — крепким ☕🌙'];
 var welcomed=false;
 function showWelcome(force){
+ return; /* приветствие «Приятной смены» отключено для всех */
  if(welcomed&&!force)return;welcomed=true;
  if(NS.welcome===false&&!force)return;
  var n=now(),k=curShift(n),nm=ME.name||'коллега',d=avData(ME.uid,nm);
