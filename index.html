@@ -1962,7 +1962,7 @@ body.ny-on.ny-day .ny-moon{animation:none!important}
  <button class="btn sm" data-bt="5" data-l="Перерыв" data-e="☕">5 мин</button><button class="btn sm" data-bt="10" data-l="Перерыв" data-e="☕">10 мин</button><button class="btn sm" data-bt="15" data-l="Перерыв" data-e="☕">15 мин</button>
  <button class="btn sm" data-bt="30" data-l="Перерыв" data-e="☕">30 мин</button><button class="btn sm" data-bt="60" data-l="Обед" data-e="🍽️">60 мин</button><button class="btn sm" data-bt="x">✕</button>
 </div>
-<footer>Shift Hub · дневная смена 08:00–20:00, ночная 20:00–08:00 (время команды: GMT+3) · <span class="ver" title="Если после загрузки на GitHub версия старая — нажми Ctrl+F5">🏷 версия 2026.11.27 · сборка 20 · New Year</span></footer>
+<footer>Shift Hub · дневная смена 08:00–20:00, ночная 20:00–08:00 (время команды: GMT+3) · <span class="ver" title="Если после загрузки на GitHub версия старая — нажми Ctrl+F5">🏷 версия 2026.11.29 · сборка 21 · New Year</span></footer>
 
 <script>
 (function(){
@@ -1978,7 +1978,7 @@ var ROLES={admin:['👑','Админ'],member:['👤','Сотрудник'],gues
 DB_URL=DB_URL.trim().replace(/\/+$/,'');
 var ONLINE=/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)$/i.test(DB_URL);
 var LS='shifthub-v1';
-var SHIFTHUB_VERSION='2026.11.27 · сборка 20 · New Year';try{console.info('Shift Hub',SHIFTHUB_VERSION)}catch(e){}
+var SHIFTHUB_VERSION='2026.11.29 · сборка 21 · New Year';try{console.info('Shift Hub',SHIFTHUB_VERSION)}catch(e){}
 var SLOTS=24;
 var SHIFTS={day:{name:'Дневная',icon:'☀️',start:8*60},night:{name:'Ночная',icon:'🌙',start:20*60}};
 var TYPES={
@@ -2241,7 +2241,10 @@ function renderSched(){
  if(d.meets.length){h+='<tr><td class="tp">🎥 Митинг</td>';
   d.people.forEach(function(p){var mm=d.meets.filter(function(x){return meetFor(x,p.id)});h+='<td>'+(mm.length?mm.map(function(x){return '<span class="pill meet" title="'+esc(x.title)+'">'+fmtM(x.m)+'–'+fmtM(x.m+x.l)+'</span>'}).join(' '):'<span class="none">—</span>')+'</td>'});h+='</tr>'}
  h+='</table></div>';
- $('sched').innerHTML=h;seenBlk=nowBlk;try{checkReqs()}catch(e){}
+ /* сохраняем горизонтальную прокрутку графика: после постановки обеда/перерыва таблица не прыгает в начало */
+ var _ow=$('sched').querySelector('.tl-wrap'),_sl=_ow?_ow.scrollLeft:null,_sk=$('sched').getAttribute('data-sk');
+ $('sched').innerHTML=h;$('sched').setAttribute('data-sk',k);if(_sl!=null&&_sk===String(k)){var _nw=$('sched').querySelector('.tl-wrap');if(_nw)_nw.scrollLeft=_sl}
+ seenBlk=nowBlk;try{checkReqs()}catch(e){}
  if(ME.role==='guest'&&$('guestRow'))$('guestRow').textContent=myPid(k)?'':' ⚠️ В этой смене нет строки с именем «'+ME.name+'» — попроси админа добавить.';
  if(ui.adding){var inp=$('newname');if(inp){inp.focus();inp.onkeydown=function(e){if(e.key==='Enter')addPerson();if(e.key==='Escape'){ui.adding=false;renderSched()}}}}
 }
